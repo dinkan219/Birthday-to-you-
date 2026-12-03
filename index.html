@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
+<title>Birthday Mixtape</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600&display=swap">
+<style>
+/* Layout: one centred "scene" at a time, tape-counter progress on top. Orange party look. */
+:root{color-scheme:dark;--bg:#9a3412;--panel:#ffffff38;--ink:#fff7ed;--muted:#ffedd5;--pink:#ff5d8a;--sun:#ffd25a;--mint:#6ee7c8;--dark:#4a1700;
+--display:'Shrikhand',Georgia,serif;--body:'DM Sans',system-ui,sans-serif;--hand:'Caveat',cursive}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(160deg,rgba(251,146,60,.65),rgba(234,88,12,.6) 50%,rgba(154,52,18,.55)) fixed,var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:hidden}
+#app{box-sizing:border-box;min-height:100%;max-width:460px;margin:auto;display:flex;flex-direction:column;padding-block:16px;padding-inline:20px}
+#bar{display:flex;gap:4px}#bar i{flex:1;height:4px;border-radius:2px;background:var(--panel)}#bar i.on{background:var(--sun)}
+#stage{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px;padding-block:24px;position:relative;z-index:1}
+#stage>*{animation:up .5s ease both}@keyframes up{from{transform:translateY(14px);opacity:.3}}
+h1{font:400 clamp(2.1rem,11vw,3.4rem)/1.15 var(--display);margin:0;color:#fff1d6;text-wrap:balance;overflow-wrap:anywhere}
+h2{font:400 1.7rem/1.25 var(--display);margin:0;text-wrap:balance}p{margin:0;max-width:34ch}
+.small{color:var(--muted);font-size:.85rem}.hand{font:600 1.7rem/1.3 var(--hand);color:var(--sun)}
+button{font:700 1rem var(--body);border:0;border-radius:99px;padding:14px 28px;background:var(--sun);color:var(--dark);cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border:2px solid var(--muted)}button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+.reel{width:230px;max-width:100%;background:var(--pink);border-radius:14px;padding:18px;box-sizing:border-box;display:flex;justify-content:space-around}
+.reel span{width:56px;height:56px;border-radius:50%;border:9px dashed var(--ink);background:var(--dark)}.play .reel span{animation:spin 3s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+#arena{width:100%;height:300px;border:2px dashed var(--muted);border-radius:18px;position:relative;overflow:hidden}
+#dot{position:absolute;width:58px;height:58px;padding:0;font-size:1.8rem;box-shadow:0 0 28px var(--sun);left:calc(50% - 29px);top:120px}
+.opts{display:grid;gap:10px;width:100%}.opts button{border-radius:14px}
+.sticky{width:270px;max-width:100%;min-height:270px;display:grid;place-items:center;padding:34px 24px 24px;border-radius:2px 2px 26px 2px;background:var(--sun);color:var(--dark);font:600 1.75rem/1.3 var(--hand);transform:rotate(-3deg);box-shadow:0 16px 30px #0007;position:relative}
+.sticky::before{content:"";position:absolute;top:-12px;left:34%;width:32%;height:26px;background:#fff4e699;transform:rotate(3deg)}
+.sticky.s1{background:var(--mint);transform:rotate(2deg)}.sticky.s2{background:var(--pink);transform:rotate(-1deg)}
+.cake{display:flex;gap:18px;background:linear-gradient(var(--pink) 0 0) bottom/100% 70px no-repeat;padding:0 30px 70px;border-radius:12px}
+.candle{width:34px;height:86px;padding:0;border-radius:0;background:linear-gradient(transparent 36px,var(--mint) 36px) center/10px 100% no-repeat;position:relative}
+.candle::after{content:"";position:absolute;left:9px;top:6px;width:16px;height:26px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:var(--sun);box-shadow:0 0 22px var(--sun);animation:flick .5s alternate infinite}
+.candle.out::after{display:none}@keyframes flick{to{transform:scale(.88,1.08)}}
+.letter{background:var(--ink);color:var(--dark);border-radius:8px;padding:18px;font:600 1.45rem/1.35 var(--hand);text-align:left;min-height:6em;white-space:pre-wrap;width:100%;box-sizing:border-box}
+.bit{position:fixed;top:-12px;width:8px;height:14px;pointer-events:none;animation:fall 3s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(700deg)}}
+a{color:var(--muted)}a.small{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.bit{display:none}}
+</style>
+<div id="app"><div id="bar" aria-hidden="true"></div><main id="stage"></main></div>
+<script>
+/* ===== EDIT THIS PART ===== */
+const C={
+ name:"Sidhuuu",
+ birthMonth:12, birthDay:3,           // used for the countdown
+ song:"music.mp3",                      // your mp3, sitting beside index.html
+ songTitle:"Thangamane Payyan",
+ notes:[
+  "Some people light up a room. You light it up, then complain about the electricity bill.",
+  "Grow older if you must. Growing up is completely optional.",
+  "You're proof that the best people come with extra chaos included.",
+  "May your wifi be strong, your plate be full and your worries stay on mute.",
+  "Years from now we'll forget the cake. We won't forget laughing till it hurt."],
+ wish:"Another year of you being loud, kind and slightly ridiculous. Please don't change.",
+ letter:"Hey you,\n\nThanks for the late replies, the bad jokes and for always showing up when it counts.\n\nHappy birthday. ♡"
+};
+/* ========================== */
+const quiz=[
+ ["Your perfect day is...",["Sleeping till noon","Out with the gang","Food, then more food"]],
+ ["Your phone is at 2%. You...",["Panic","Keep scrolling","Steal a charger"]],
+ ["Pick a superpower",["Teleport home","Free snacks forever","Skip Mondays"]],
+ ["A friend says 'be ready in 5'. You...",["Start showering","Am already late","Cancel the 5"]],
+ ["Your life soundtrack is...",["Sad songs at 2am","Pure party","One song on repeat"]]];
+const S=document.getElementById('stage'),bar=document.getElementById('bar');
+let step=0,timer=null,ac=null,notes=[],playing=false,q=0;
+const el=(t,p={},...k)=>{const e=document.createElement(t);Object.assign(e,p);e.append(...k);return e};
+const btn=(t,f,c='')=>el('button',{textContent:t,onclick:f,className:c});
+const h1=t=>el('h1',{textContent:t}),h2=t=>el('h2',{textContent:t}),p=(t,c='')=>el('p',{textContent:t,className:c});
+const next=()=>go(step+1);
+const song=new Audio(C.song);song.loop=true;let noSong=false;song.onerror=()=>noSong=true;
+song.onplay=()=>{playing=true;S.classList.add('play')};
+function tune(){ // plays your song; falls back to the Happy Birthday melody
+ stopTune();if(noSong)return melody();song.play().catch(e=>{if(e.name!=='AbortError'){noSong=true;melody()}})}
+function melody(){
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){return}
+ const m=[[392,.75],[392,.25],[440,1],[392,1],[523,1],[494,2],[392,.75],[392,.25],[440,1],[392,1],[587,1],[523,2],[392,.75],[392,.25],[784,1],[659,1],[523,1],[494,1],[440,2],[698,.75],[698,.25],[659,1],[523,1],[587,1],[523,2]];
+ let t=ac.currentTime+.05;
+ for(const[f,d]of m){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+d*.48);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*.5);notes.push(o);t+=d*.5}
+ playing=true;const last=notes[notes.length-1];last.onended=()=>{playing=false;S.classList.remove('play')};S.classList.add('play')}
+function stopTune(){song.pause();notes.forEach(o=>{o.onended=null;try{o.stop()}catch(e){}});notes=[];playing=false;S.classList.remove('play')}
+function party(){for(let i=0;i<70;i++){const b=el('i',{className:'bit'});b.style.cssText=`left:${Math.random()*100}vw;background:var(--${['pink','sun','mint','ink'][i%4]});animation-delay:${Math.random()}s`;document.body.append(b);setTimeout(()=>b.remove(),4200)}}
+const scenes=[
+ ()=>[p("Some people deserve more than a text.",'hand'),h1(C.name),p("A birthday experience. Turn your sound on."),btn("Tap to open",()=>{next();tune()})],
+ ()=>[h2("Side A: your song"),el('div',{className:'reel'},el('span'),el('span')),h2(C.songTitle),el('a',{href:'https://www.youtube.com/results?search_query='+encodeURIComponent(C.songTitle+' song'),target:'_blank',rel:'noopener',textContent:'Find it on YouTube',className:'small'}),btn("Play / stop",()=>playing?stopTune():tune(),'alt'),btn("Continue",next)],
+ ()=>[p("Incoming message...",'small'),h2(`${C.name}, you've been picked for a very important and completely useless mission.`),p("No work. No seriousness. Only vibes."),btn("Accept mission",next)],
+ ()=>{let score=0,left=15;const info=p("Score 0 · 15s"),dot=btn("🎂",()=>{if(!timer)return;score++;move();show()},''),start=btn("Start game",()=>{score=0;left=15;start.disabled=true;show();move();timer=setInterval(()=>{left--;show();if(left%1===0)move();if(!left){clearInterval(timer);timer=null;start.disabled=false;start.textContent="Play again";info.textContent=`You caught ${score}. ${score>9?"Scary fast.":"The cake wins this round."}`}},1000)});
+  dot.id='dot';dot.setAttribute('aria-label','Catch the cake');const a=el('div',{id:'arena'},dot);
+  const show=()=>info.textContent=`Score ${score} · ${left}s`;const move=()=>{dot.style.left=Math.random()*(a.clientWidth-62)+'px';dot.style.top=Math.random()*(a.clientHeight-62)+'px'};
+  return[h2("Catch the cake"),info,a,start,btn("Next",next,'alt')]},
+ ()=>{const[t,o]=quiz[q];return[p(`Personality scan, question ${q+1} of ${quiz.length}`,'small'),h2(t),el('div',{className:'opts'},...o.map(x=>btn(x,()=>{if(++q<quiz.length)go(step);else next()},'alt')))]},
+ ()=>{const out=p("Analysing... 0%"),n=btn("Show the evidence",next);n.disabled=true;let v=0;timer=setInterval(()=>{v+=4;out.textContent=`Analysing... ${v}%`;if(v>=100){clearInterval(timer);timer=null;out.textContent="You run on vibes, snacks and questionable decisions.";n.disabled=false}},80);return[h1("404"),h2("Serious brain not found"),out,n]},
+ ...C.notes.map((t,i)=>()=>{const text=el('span',{textContent:"Tap to peel"}),card=el('button',{className:'sticky s'+i%3},text);card.onclick=()=>{card.classList.add('shown');text.textContent=t};return[p(`Sticky note ${i+1} of ${C.notes.length}`,'small'),card,btn(i<C.notes.length-1?"Next note":"Final chapter",next)]}),
+ ()=>{let lit=3;const msg=p("Make a wish, then tap each flame."),n=btn("Continue",next);n.disabled=true;const c=el('div',{className:'cake'},...[1,2,3].map(i=>{const b=el('button',{className:'candle'});b.setAttribute('aria-label','Blow out candle '+i);b.onclick=()=>{if(b.classList.contains('out'))return;b.classList.add('out');if(!--lit){msg.textContent="Wish sent. ✨";n.disabled=false;party()}};return b}));return[h2("Time to wish"),c,msg,n]},
+ ()=>{setTimeout(party,100);return[p("New level unlocked",'hand'),h1(`Happy Birthday, ${C.name}!`),p(C.wish),btn("One last thing",next)]},
+ ()=>{const box=el('div',{className:'letter',textContent:"✉"}),open=btn("Open secret letter",()=>{open.disabled=true;let i=0;timer=setInterval(()=>{box.textContent=C.letter.slice(0,++i);if(i>=C.letter.length){clearInterval(timer);timer=null}},45)});
+  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());let d=new Date(now.getFullYear(),C.birthMonth-1,C.birthDay);if(d<today)d.setFullYear(d.getFullYear()+1);
+  return[h2("See you in the next chapter"),box,open,p((n=>n?`${n} day${n>1?'s':''} until your birthday`:"It's your birthday today! 🎂")(Math.round((d-today)/864e5)),'small'),btn("Replay",()=>{q=0;go(0)},'alt')]}
+];
+scenes.forEach(()=>bar.append(el('i')));
+function go(n){clearInterval(timer);timer=null;if(n===0||(noSong&&n>2))stopTune();step=n;S.replaceChildren(...scenes[n]());[...bar.children].forEach((b,i)=>b.className=i<=n?'on':'');scrollTo(0,0)}
+go(0);
+</script>
+</body></html>
